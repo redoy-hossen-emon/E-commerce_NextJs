@@ -16,6 +16,7 @@ import { web_login } from "@/routes/websiteRoute";
 import { signupSchema } from "@/lib/zodSchema";
 import Logo from "@/public/assets/images/logo-black.png";
 import ButtonLoading from "@/app/commponet/Application/buttonLoading";
+import { showToast } from "@/app/commponet/Application/tostify";
 
 export default function SignupPage() {
   const [loading, setloading] = useState(false);
@@ -26,6 +27,7 @@ export default function SignupPage() {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm({
     resolver: zodResolver(signupSchema),
   });
@@ -39,17 +41,15 @@ export default function SignupPage() {
       );
 
       if (!signupResponse.success) {
-        throw new Error(signupResponse.message);
+        showToast("error", signupResponse.message);
       }
-      form.reset();
-      alert(signupResponse.message);
+      reset();
+      showToast("success", signupResponse.message);
     } catch (error) {
-      alert(error.message);
+      showToast("error", error.message);
     } finally {
       setloading(false);
     }
-
-    console.log("Signup Data:", data);
   };
 
   return (

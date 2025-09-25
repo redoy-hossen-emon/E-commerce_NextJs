@@ -13,6 +13,7 @@ import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
 import ButtonLoading from "@/app/commponet/Application/buttonLoading";
 import { web_signup, web_forgot_password } from "@/routes/websiteRoute";
+import { showToast } from "@/app/commponet/Application/tostify";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -26,10 +27,7 @@ export default function LoginPage() {
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = (data) => {
-    console.log("Login Data:", data);
-    // Add your login logic here
-  };
+  const onSubmit = (data) => {};
 
   return (
     <div className="flex w-2/4 h-screen items-center justify-center bg-gray-50">
