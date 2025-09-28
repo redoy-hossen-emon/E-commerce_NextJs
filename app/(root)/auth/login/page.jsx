@@ -3,31 +3,73 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema } from "@/lib/zodSchema";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import Logo from "@/public/assets/images/logo-black.png";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
+import axios from "axios";
+
+import { loginSchema } from "@/lib/zodSchema";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  web_signup,
+  web_forgot_password,
+  user_dashboard,
+  admin_dashboard,
+  web_resend_email,
+} from "@/routes/websiteRoute";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import Logo from "@/public/assets/images/logo-black.png";
 import ButtonLoading from "@/app/commponet/Application/buttonLoading";
-import { web_signup, web_forgot_password } from "@/routes/websiteRoute";
 import { showToast } from "@/app/commponet/Application/tostify";
+import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { login } from "@/store/reducer/authReducer";
 
 export default function LoginPage() {
+  const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setloading] = useState(false);
+  const router = useRouter();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm({
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = (data) => {};
+  const onSubmit = async (data) => {
+    try {
+      setloading(true);
+      const { data: loginResponse } = await axios.post("/api/auth/login", data);
+      if (!loginResponse.success) {
+        return showToast("error", loginResponse.message);
+      }
+      reset();
+      showToast("success", loginResponse.message);
+      dispatch(login(loginResponse.data));
+
+      const dashboard =
+        loginResponse.data.role === "admin" ? admin_dashboard : user_dashboard;
+
+      if (loginResponse.data.isEmailVerified === false) {
+        showToast(
+          "success",
+          "We have sent an email, please verify your Email.."
+        );
+        return router.push(`${web_resend_email}?email=${data.email}`);
+      }
+
+      return router.push(dashboard);
+    } catch (error) {
+      showToast("error", error.message);
+    } finally {
+      setloading(false);
+    }
+  };
 
   return (
     <div className="flex w-2/4 h-screen items-center justify-center bg-gray-50">

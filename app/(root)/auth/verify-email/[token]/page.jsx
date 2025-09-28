@@ -1,16 +1,19 @@
 "use client";
 
 import { useState, useEffect, use } from "react";
+import axios from "axios";
+import { useRouter } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
+import { web_home, web_resend_email } from "@/routes/websiteRoute";
 import Logo from "@/public/assets/images/favicon.ico";
 import VerifiedImage from "@/public/assets/images/verified.gif";
 import NotVerifiedImage from "@/public/assets/images/verification-failed.gif";
-import axios from "axios";
+import Link from "next/link";
 
 export default function EmailVerificationStatus({ params }) {
-  // Change this state manually or based on API response
+  const router = useRouter();
   const { token } = use(params);
   const [verified, setVerified] = useState(false);
 
@@ -27,6 +30,9 @@ export default function EmailVerificationStatus({ params }) {
     veryfy();
   }, [token]);
 
+  const routeAfter = (verifyStatus) => {
+    router.push("/");
+  };
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <Card className="w-[400px] shadow-lg rounded-2xl">
@@ -51,7 +57,9 @@ export default function EmailVerificationStatus({ params }) {
               <p className="text-green-600 font-semibold">
                 Your email is successfully verified
               </p>
-              <Button onClick={() => {}}>Go to Dashboard</Button>
+              <Button>
+                <Link href={web_home}>Go to Dashboard</Link>
+              </Button>
             </div>
           ) : (
             //  Not Verified Section
@@ -64,8 +72,8 @@ export default function EmailVerificationStatus({ params }) {
               <p className="text-red-600 font-semibold">
                 Email verification Failed!
               </p>
-              <Button onClick={() => alert("Resend Verification Email")}>
-                Resend Email
+              <Button>
+                <Link href={web_resend_email}>Resend Email</Link>
               </Button>
             </div>
           )}

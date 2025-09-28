@@ -30,8 +30,13 @@ export async function POST(request) {
       return response(false, 404, "user not fond!")
     }
     user.isEmailVerified = true;
+    const loggeduser = {
+      _id: user._id,
+      email: user.email
+    }
     await user.save();
-    return response(true, 500, "Email verification Successfull.")
+
+    return response(true, 500, "Email verification Successfull.", loggeduser)
 
   } catch (error) {
     catchError(error)

@@ -1,6 +1,5 @@
 import User from "@/models/user";
 import { signupSchema } from "@/lib/zodSchema";
-import { ZodError } from "zod";
 import { SignJWT } from "jose";
 import { sendMail } from "@/lib/sendMail";
 import { emailVerificationLink } from "@/email/emailVarificationLink";

@@ -11,18 +11,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useRouter } from "next/navigation";
 
-import { web_login } from "@/routes/websiteRoute";
+import { web_login, web_resend_email } from "@/routes/websiteRoute";
 import { signupSchema } from "@/lib/zodSchema";
 import Logo from "@/public/assets/images/logo-black.png";
 import ButtonLoading from "@/app/commponet/Application/buttonLoading";
 import { showToast } from "@/app/commponet/Application/tostify";
 
 export default function SignupPage() {
-  const [loading, setloading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
+  const [loading, setloading] = useState(false);
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -41,10 +42,11 @@ export default function SignupPage() {
       );
 
       if (!signupResponse.success) {
-        showToast("error", signupResponse.message);
+        return showToast("error", signupResponse.message);
       }
       reset();
       showToast("success", signupResponse.message);
+      return router.push(`${web_resend_email}?email=${data.email}`);
     } catch (error) {
       showToast("error", error.message);
     } finally {

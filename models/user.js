@@ -51,8 +51,8 @@ userSchema.pre("save", async function (next) {
 });
 
 // Compare password method
-userSchema.methods.comparePassword = async function (candidatePassword) {
-  return bcrypt.compare(candidatePassword, this.password);
+userSchema.methods.comparePassword = async function (inputedPassword) {
+  return bcrypt.compare(inputedPassword, this.password);
 };
 
 // Prevent OverwriteModelError in Next.js
