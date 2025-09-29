@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
 
-import { web_login, web_resend_email } from "@/routes/websiteRoute";
+import { web_home, web_login } from "@/routes/websiteRoute";
 import { signupSchema } from "@/lib/zodSchema";
 import Logo from "@/public/assets/images/logo-black.png";
 import ButtonLoading from "@/app/commponet/Application/buttonLoading";
@@ -46,7 +46,7 @@ export default function SignupPage() {
       }
       reset();
       showToast("success", signupResponse.message);
-      return router.push(`${web_resend_email}?email=${data.email}`);
+      return router.push(web_home);
     } catch (error) {
       showToast("error", error.message);
     } finally {

@@ -10,4 +10,4 @@ export const web_otp = "/auth/verify-otp";
 
 // adming routes -------------
 
-export const admin_dashboard = "/admin-dashboard"
+export const admin_dashboard = "/admin/dashboard"

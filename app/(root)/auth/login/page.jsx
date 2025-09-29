@@ -16,6 +16,7 @@ import {
   user_dashboard,
   admin_dashboard,
   web_resend_email,
+  web_home,
 } from "@/routes/websiteRoute";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -60,7 +61,7 @@ export default function LoginPage() {
           "success",
           "We have sent an email, please verify your Email.."
         );
-        return router.push(`${web_resend_email}?email=${data.email}`);
+        return router.push(dashboard);
       }
 
       return router.push(dashboard);
