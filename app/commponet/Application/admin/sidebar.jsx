@@ -25,7 +25,7 @@ export const AdminSidebar = () => {
   return (
     <aside
       className={cx(
-        "relative h-screen border-r bg-white transition-all duration-300 ease-in-out flex flex-col",
+        "relative h-screen border-r bg-white dark:bg-gray-800 dark:border-gray-700 transition-all duration-300 ease-in-out flex flex-col",
         collapsed ? "w-16" : "w-64"
       )}
     >
@@ -34,7 +34,7 @@ export const AdminSidebar = () => {
         variant="ghost"
         size="icon"
         onClick={() => setCollapsed((s) => !s)}
-        className="absolute top-[50%] -right-4 z-50 flex h-8 w-8 items-center justify-center rounded-full border bg-white shadow-sm"
+        className="absolute top-[50%] -right-4 z-50 flex h-8 w-8 items-center justify-center rounded-full border bg-white dark:bg-gray-700 dark:border-gray-600 shadow-sm"
       >
         {collapsed ? (
           <ChevronRight className="h-4 w-4" />
@@ -59,7 +59,7 @@ export const AdminSidebar = () => {
             alt="logo"
           />
         </div>
-        {!collapsed && <h1 className="text-lg font-semibold">E-store</h1>}
+        {!collapsed && <h1 className="text-lg font-semibold dark:text-white">E-store</h1>}
       </div>
 
       {/* Navigation */}
@@ -73,7 +73,7 @@ export const AdminSidebar = () => {
               <li key={item.key}>
                 <div
                   className={cx(
-                    "flex items-center gap-3 rounded-md px-3 py-2 mx-2 text-sm font-medium hover:bg-gray-50 cursor-pointer",
+                    "flex items-center gap-3 rounded-md px-3 py-2 mx-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:text-gray-300 cursor-pointer",
                     collapsed ? "justify-center" : "justify-between"
                   )}
                 >
@@ -122,7 +122,7 @@ export const AdminSidebar = () => {
                         <li key={sub.href}>
                           <Link
                             href={sub.href}
-                            className="block py-2 px-3 text-sm text-gray-600 hover:bg-gray-100 rounded-md"
+                            className="block py-2 px-3 text-sm text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 rounded-md"
                           >
                             {sub.label}
                           </Link>

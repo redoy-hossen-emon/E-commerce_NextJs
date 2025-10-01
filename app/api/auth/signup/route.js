@@ -34,17 +34,17 @@ export async function POST(request) {
     });
 
 
-    const secret = new TextEncoder().encode(process.env.SECRET_KEY);
-    const token = await new SignJWT({ userId: newSignup._id.toString() })
-      .setIssuedAt().setExpirationTime("1h")
-      .setProtectedHeader({ alg: "HS256" }).sign(secret)
+    // const secret = new TextEncoder().encode(process.env.SECRET_KEY);
+    // const token = await new SignJWT({ userId: newSignup._id.toString() })
+    //   .setIssuedAt().setExpirationTime("1h")
+    //   .setProtectedHeader({ alg: "HS256" }).sign(secret)
 
-    const emailResponse = await sendMail("Email Verification from Redoy's E-commerce ",
-      email, emailVerificationLink(`${process.env.PUBLIC_BASE_URL}/auth/verify-email/${token}`));
+    // const emailResponse = await sendMail("Email Verification from Redoy's E-commerce ",
+    //   email, emailVerificationLink(`${process.env.PUBLIC_BASE_URL}/auth/verify-email/${token}`));
 
-    if (!emailResponse.success) {
-      return emailResponse
-    }
+    // if (!emailResponse.success) {
+    //   return emailResponse
+    // }
 
 
     return response(true, 200, "Registration successfull. Please verify Email",);

@@ -38,28 +38,7 @@ export async function POST(request) {
       return response(false, 401, "Invalid email or password");
     }
 
-    //  Email verification check
-    if (!checkUser.isEmailVerified) {
 
-      const secret = new TextEncoder().encode(process.env.SECRET_KEY);
-      const token = await new SignJWT({ userId: checkUser._id.toString() })
-        .setIssuedAt()
-        .setExpirationTime("1h")
-        .setProtectedHeader({ alg: "HS256" })
-        .sign(secret);
-
-      const emailResponse = await sendMail(
-        "Email Verification from Redoy's E-commerce",
-        email,
-        emailVerificationLink(`${process.env.PUBLIC_BASE_URL}/auth/verify-email/${token}`)
-      );
-
-      if (!emailResponse) {
-        return response(false, 500, "Something went wrong, please try again.");
-      }
-
-      return response(true, 201, "Login successful.", { isEmailVerified: false });
-    }
     const loggedInuser = {
       _id: checkUser._id,
       role: checkUser.role,

@@ -56,14 +56,7 @@ export default function LoginPage() {
       const dashboard =
         loginResponse.data.role === "admin" ? admin_dashboard : user_dashboard;
 
-      if (loginResponse.data.isEmailVerified === false) {
-        showToast(
-          "success",
-          "We have sent an email, please verify your Email.."
-        );
-        return router.push(dashboard);
-      }
-
+ 
       return router.push(dashboard);
     } catch (error) {
       showToast("error", error.message);
@@ -73,7 +66,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex w-2/4 h-screen items-center justify-center bg-gray-50">
+    <div className="flex w-2/4 h-screen items-center justify-center bg-gray-50 dark:bg-gray-900">
       <Card className="w-full max-w-md shadow-md">
         <CardHeader className="text-center">
           <div className="flex justify-center">
@@ -102,7 +95,7 @@ export default function LoginPage() {
                 {...register("email")}
               />
               {errors.email && (
-                <p className="text-red-500 text-sm">{errors.email.message}</p>
+                <p className="text-red-500 dark:text-red-400 text-sm">{errors.email.message}</p>
               )}
             </div>
 
@@ -131,7 +124,7 @@ export default function LoginPage() {
                 </button>
               </div>
               {errors.password && (
-                <p className="text-red-500 text-sm">
+                <p className="text-red-500 dark:text-red-400 text-sm">
                   {errors.password.message}
                 </p>
               )}
