@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "next-themes";
 import { useDispatch } from "react-redux";
-import { catchError, response } from "@/lib/healperFunc";
 import axios from "axios";
 import { showToast } from "@/app/commponet/Application/tostify";
 import { useSelector } from "react-redux";
@@ -22,33 +21,26 @@ import { useRouter } from "next/navigation";
 import { web_login } from "@/routes/websiteRoute";
 import { logout } from "@/store/reducer/authReducer";
 
-
-
 export default function Topbar() {
-
   const router = useRouter();
   const dispatch = useDispatch();
   const { setTheme } = useTheme();
   const authuser = useSelector((state) => state.authStore.auth?.name);
- let loggedAuth = (authuser?.length > 10) ? `${authuser.slice(0, 10)} ..` : authuser;
-  
-  
-  const handleLogout = async () => {
+  let loggedAuth =
+    authuser?.length > 10 ? `${authuser.slice(0, 10)} ..` : authuser;
 
-    
+  const handleLogout = async () => {
     try {
       const { data: logoutResponse } = await axios.post("/api/auth/logout");
       if (!logoutResponse.success) {
-        showToast("error",logoutResponse.message);
+        showToast("error", logoutResponse.message);
       }
       dispatch(logout());
       router.push(web_login);
       showToast("success", logoutResponse.message);
-            
     } catch (error) {
-      showToast("error" ,error);
+      showToast("error", error);
     }
-    
   };
 
   return (
@@ -56,7 +48,7 @@ export default function Topbar() {
       {/* Left: Title */}
       <div className="flex items-center gap-2">
         <h1 className="text-lg font-semibold text-gray-700 dark:text-white">
-          Dashboard
+          Admin Panel
         </h1>
       </div>
 
@@ -102,7 +94,7 @@ export default function Topbar() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost">
-              <strong>{ loggedAuth} </strong>
+              <strong>{loggedAuth} </strong>
               <User className="h-5 w-5 text-gray-600 dark:text-gray-300" />
             </Button>
           </DropdownMenuTrigger>
@@ -112,7 +104,9 @@ export default function Topbar() {
             <DropdownMenuSeparator />
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuItem onClick={()=>handleLogout()}>Logout</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => handleLogout()}>
+              Logout
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuLabel>Theme</DropdownMenuLabel>
             <DropdownMenuItem onClick={() => setTheme("light")}>

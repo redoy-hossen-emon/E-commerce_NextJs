@@ -6,8 +6,8 @@ export const web_resend_email = "/auth/resend-email";
 export const user_dashboard = "/";
 export const web_otp = "/auth/verify-otp";
 
+// admin routes -------------
 
-
-// adming routes -------------
-
-export const admin_dashboard = "/admin/dashboard"
+export const admin_dashboard = "/admin/dashboard";
+export const admin_media = "/admin/media";
+export const admin_media_edit = (id) => (id ? `/admin/media/edit/${id}` : "");

@@ -55,11 +55,13 @@ export const AdminSidebar = () => {
             src={logo.src}
             width={logo.width}
             height={logo.height}
-            className="w-[50px] "
+            className="w-[50px]"
             alt="logo"
           />
         </div>
-        {!collapsed && <h1 className="text-lg font-semibold dark:text-white">E-store</h1>}
+        {!collapsed && (
+          <h1 className="text-lg font-semibold dark:text-white">E-store</h1>
+        )}
       </div>
 
       {/* Navigation */}
@@ -71,45 +73,48 @@ export const AdminSidebar = () => {
 
             return (
               <li key={item.key}>
-                <div
-                  className={cx(
-                    "flex items-center gap-3 rounded-md px-3 py-2 mx-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:text-gray-300 cursor-pointer",
-                    collapsed ? "justify-center" : "justify-between"
-                  )}
-                >
-                  <div
-                    onClick={() => (hasChildren ? toggleMenu(item.key) : null)}
+                {item.href ? (
+                  <Link
+                    href={item.href}
                     className={cx(
-                      "flex items-center gap-3 flex-1",
-                      collapsed && "justify-center"
+                      "flex items-center gap-3 rounded-md px-3 py-2 mx-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:text-gray-300",
+                      collapsed ? "justify-center" : "justify-between"
+                    )}
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center">
+                      {item.icon}
+                    </span>
+                    {!collapsed && <span className="flex-1">{item.label}</span>}
+                  </Link>
+                ) : (
+                  // Parent without href (only toggles submenu)
+                  <button
+                    onClick={() => toggleMenu(item.key)}
+                    className={cx(
+                      "flex items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:text-gray-300 w-full",
+                      collapsed ? "justify-center" : "gap-3"
                     )}
                   >
                     <span className="flex h-6 w-6 items-center justify-center">
                       {item.icon}
                     </span>
                     {!collapsed && (
-                      <span className="flex-1">
-                        {item.href ? (
-                          <Link href={item.href}>{item.label}</Link>
-                        ) : (
-                          item.label
+                      <>
+                        <span>{item.label}</span>
+                        {hasChildren && (
+                          <ChevronDown
+                            className={cx(
+                              "ml-auto h-4 w-4 transform transition-transform duration-200",
+                              isOpen && "rotate-180"
+                            )}
+                          />
                         )}
-                      </span>
+                      </>
                     )}
-                  </div>
+                  </button>
+                )}
 
-                  {!collapsed && hasChildren && (
-                    <button onClick={() => toggleMenu(item.key)}>
-                      <ChevronDown
-                        className={cx(
-                          "h-4 w-4 transform transition-transform duration-200",
-                          isOpen && "rotate-180"
-                        )}
-                      />
-                    </button>
-                  )}
-                </div>
-
+                {/* Submenu */}
                 {hasChildren && (
                   <div
                     className={cx(
