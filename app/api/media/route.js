@@ -16,17 +16,20 @@ export async function GET(request) {
 
     await connectDB();
 
-    //  Extract query params
+    // Extract query params
     const { searchParams } = new URL(request.url);
     const page = parseInt(searchParams.get("page") ?? "0", 10);
     const limit = parseInt(searchParams.get("limit") ?? "10", 10);
-    const deletetype = searchParams.get("deletetype");
+    const deleteType = searchParams.get("deletetype"); // 👈 fix naming
 
+    // Build filter based on deleteType
     let filter = {};
-    if (!deletetype) {
-      filter = { deletetype: null };
-    } else if (deletetype === "PD") {
-      filter = { deletetAt: { $ne: null } };
+    if (deleteType === "PD") {
+      // Permanent delete view = trashed
+      filter = { deletedAt: { $ne: null } };
+    } else {
+      // Soft delete view = not trashed
+      filter = { deletedAt: null };
     }
 
     const mediaData = await MediaModel.find(filter)
@@ -38,6 +41,7 @@ export async function GET(request) {
     const totalMedia = await MediaModel.countDocuments(filter);
 
     return NextResponse.json({
+      success: true,
       mediaData,
       hasMore: (page + 1) * limit < totalMedia,
       totalMedia,

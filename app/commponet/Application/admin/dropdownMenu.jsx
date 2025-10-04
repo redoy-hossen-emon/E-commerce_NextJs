@@ -13,7 +13,7 @@ import { admin_media_edit } from "@/routes/websiteRoute";
 import { Button } from "@/components/ui/button";
 import { showToast } from "../tostify";
 
-const MediaDropdownMenu = ({ ThisId, ThisUrl, deleteType }) => {
+const MediaDropdownMenu = ({ ThisId, ThisUrl, deleteType, onClick }) => {
   // Handle Link Copy
   const handleCopyLink = async (link) => {
     await navigator.clipboard.writeText(link);
@@ -32,7 +32,7 @@ const MediaDropdownMenu = ({ ThisId, ThisUrl, deleteType }) => {
           <span onClick={() => handleCopyLink(ThisUrl)}>Copy Link </span>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <span>
+          <span onClick={() => onClick}>
             {" "}
             {deleteType === "SD" ? "Move To Trash" : "Delete ForEver"}{" "}
           </span>

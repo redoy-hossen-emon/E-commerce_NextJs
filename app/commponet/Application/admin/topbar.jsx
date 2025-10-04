@@ -25,9 +25,10 @@ export default function Topbar() {
   const router = useRouter();
   const dispatch = useDispatch();
   const { setTheme } = useTheme();
-  const authuser = useSelector((state) => state.authStore.auth?.name);
-  let loggedAuth =
-    authuser?.length > 10 ? `${authuser.slice(0, 10)} ..` : authuser;
+  const loggedAuth = useSelector((s) => s.authStore.auth?.name)?.replace(
+    /^(.{10}).+$/,
+    "$1 .."
+  );
 
   const handleLogout = async () => {
     try {

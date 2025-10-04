@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 import { CldUploadWidget } from "next-cloudinary";
 import { Plus } from "lucide-react";
 import { showToast } from "../tostify";
-export const UploadMidea = () => {
+import { useSelector } from "react-redux";
+export const UploadMidea = ({ queryClient }) => {
   const handleOnError = (error) => {
     showToast("error", error?.statusText || "Something went wrong!");
   };
+  const loggedAuth = useSelector((s) => s.authStore.auth?.name);
 
   const handleOnQueueEnd = async (result) => {
     const files = result?.info?.files || [];
@@ -20,6 +22,7 @@ export const UploadMidea = () => {
         secure_url: file.uploadInfo.secure_url,
         path: file.uploadInfo.path,
         thumbnail_url: file.uploadInfo.thumbnail_url,
+        addedBy: loggedAuth,
       }));
 
     if (uploadedFiles.length > 0) {
@@ -34,12 +37,10 @@ export const UploadMidea = () => {
           }
         );
 
-        console.log(mediaData);
-
         if (!mediaData.success) {
           throw new Error(mediaData.message || "Failed to upload media");
         }
-
+        queryClient.invalidateQueries(["media-data"]);
         showToast(
           "success",
           mediaData.message || "Media uploaded successfully"
@@ -73,8 +74,8 @@ export const UploadMidea = () => {
       }}
     >
       {({ open }) => (
-        <Button onClick={() => open()}>
-          <Plus className="h-5 w-5" />
+        <Button className="cursor-pointer" onClick={() => open()}>
+          <Plus className="h-5 w-5 " />
           Upload an Image
         </Button>
       )}

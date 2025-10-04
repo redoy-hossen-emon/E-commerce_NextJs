@@ -12,6 +12,9 @@ const mediaSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    addedBy: {
+      type: String,
+    },
     path: {
       type: String,
       trim: true,

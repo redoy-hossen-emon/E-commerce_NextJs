@@ -10,4 +10,3 @@ export const web_otp = "/auth/verify-otp";
 
 export const admin_dashboard = "/admin/dashboard";
 export const admin_media = "/admin/media";
-export const admin_media_edit = (id) => (id ? `/admin/media/edit/${id}` : "");
