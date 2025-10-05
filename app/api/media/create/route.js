@@ -24,8 +24,9 @@ export async function POST(request) {
 
     // Insert into DB
     const newMedia = await MediaModel.insertMany(payload);
-
-    return response(true, 201, "Media uploaded successfully", newMedia);
+    if (newMedia) {
+      return response(true, 201, "Media uploaded successfully", newMedia);
+    }
   } catch (error) {
     // Rollback Cloudinary uploads if DB insert fails
     if (payload && payload.length > 0) {

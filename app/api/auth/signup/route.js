@@ -6,24 +6,28 @@ import { emailVerificationLink } from "@/email/emailVarificationLink";
 import { catchError, response } from "@/lib/healperFunc";
 import { connectDB } from "@/lib/connectDB";
 
-
 export async function POST(request) {
   try {
-    await connectDB()
+    await connectDB();
     const body = await request.json();
 
     // Validate request
     const validatedData = signupSchema.safeParse(body);
 
     if (!validatedData.success) {
-      return response(false, 401, "Invalid or missing input field!", validatedData.error);
+      return response(
+        false,
+        401,
+        "Invalid or missing input field!",
+        validatedData.error
+      );
     }
-    const { email, name, password, } = validatedData.data;
+    const { email, name, password } = validatedData.data;
 
     // check user already register in
     const checkUser = await User.exists({ email });
     if (checkUser) {
-      return response(false, 409, "this email already used!",);
+      return response(false, 409, "this email already used!");
     }
     // new registeration user
 
@@ -33,7 +37,6 @@ export async function POST(request) {
       password,
     });
 
-
     // const secret = new TextEncoder().encode(process.env.SECRET_KEY);
     // const token = await new SignJWT({ userId: newSignup._id.toString() })
     //   .setIssuedAt().setExpirationTime("1h")
@@ -42,15 +45,12 @@ export async function POST(request) {
     // const emailResponse = await sendMail("Email Verification from Redoy's E-commerce ",
     //   email, emailVerificationLink(`${process.env.PUBLIC_BASE_URL}/auth/verify-email/${token}`));
 
-    // if (!emailResponse.success) {
-    //   return emailResponse
-    // }
+    if (!emailResponse.success) {
+      return response(false, 202, emailResponse.message);
+    }
 
-
-    return response(true, 200, "Registration successfull. Please verify Email",);
-
+    return response(true, 200, "Registration successfull. Please verify Email");
   } catch (error) {
-    return catchError(error)
-
+    return catchError(error);
   }
 }

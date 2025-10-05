@@ -55,7 +55,9 @@ const MediaPage = () => {
   useEffect(() => {
     const trashParam = searchParams?.get("trash");
     setDeleteMode(trashParam ? "PD" : "SD");
-    BreadCrumbData[BreadCrumbData.length - 1].title = "Trash";
+    BreadCrumbData[BreadCrumbData.length - 1].title = trashParam
+      ? "Trash"
+      : "Media";
   }, [searchParams]);
 
   // Fetch media data from API
@@ -170,7 +172,11 @@ const MediaPage = () => {
 
           {/* Bulk actions */}
           {selectedMedia.length > 0 && (
-            <div className="py-2 px-3 bg-violet-100 mb-3 rounded flex justify-between items-center">
+            <div
+              className="py-2 px-3 mb-3 rounded flex justify-between items-center
+               bg-violet-100 dark:bg-violet-900/40
+               text-gray-800 dark:text-gray-100"
+            >
               <div className="flex items-center justify-around gap-2">
                 <Label className="cursor-pointer flex items-center gap-2">
                   <Checkbox
@@ -180,8 +186,9 @@ const MediaPage = () => {
                   />
                   Select All
                 </Label>
-                <span> ({selectedMedia.length})Selected </span>
+                <span>({selectedMedia.length}) Selected</span>
               </div>
+
               <div className="flex gap-2">
                 {deleteMode === "SD" ? (
                   <Button
@@ -194,13 +201,14 @@ const MediaPage = () => {
                 ) : (
                   <>
                     <Button
-                      className="bg-green-500"
+                      className="bg-green-500 hover:bg-green-600 dark:bg-green-600 dark:hover:bg-green-700"
                       onClick={() => handleDelete(selectedMedia, "RSD")}
                     >
                       Restore
                     </Button>
                     <Button
                       variant="destructive"
+                      className="dark:bg-red-700 dark:hover:bg-red-800"
                       onClick={() => handleDelete(selectedMedia, "PD")}
                     >
                       Delete Forever
@@ -337,16 +345,17 @@ const MediaPage = () => {
                     </div>
 
                     {/* Text info */}
-                    <div className="flex flex-row justify-between items-center  text-base break-words max-w-full">
+                    <div className="flex flex-row justify-between items-center   text-base break-words max-w-full">
                       <p className="font-medium mt-2">
                         <strong>Added By:</strong>
-                        <span className="text-gray-700 break-all">
+                        <span className="text-gray-700 dark:text-gray-100 break-all">
+                          {" "}
                           {detailMedia.AddedBy || "Admin"}
                         </span>
                       </p>
 
                       <p className="font-medium">
-                        <strong>CreatedAt:</strong>
+                        <strong>CreatedAt:</strong>{" "}
                         <span>
                           {new Date(detailMedia.createdAt).toLocaleDateString(
                             "en-GB"
