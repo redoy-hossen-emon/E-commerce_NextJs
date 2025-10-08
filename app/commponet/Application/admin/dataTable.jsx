@@ -10,6 +10,7 @@ import {
 } from "material-react-table";
 
 import { IconButton, Tooltip } from "@mui/material";
+
 import RecyclingIcon from "@mui/icons-material/Recycling";
 import DeleteIcon from "@mui/icons-material/Delete";
 import RestoreFromTrash from "@mui/icons-material/RestoreFromTrash";
@@ -22,6 +23,7 @@ import ButtonLoading from "../buttonLoading";
 import { showToast } from "../tostify";
 import Link from "next/link";
 import axios from "axios";
+import { download, generateCsv, mkConfig } from "export-to-csv";
 
 const DataTable = ({
   queryKey,
@@ -47,7 +49,7 @@ const DataTable = ({
   const baseUrl =
     process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000/api";
 
-  // Delete handler
+  // 🔹 Delete handler
   const deleteMutation = useDeleteMutation(queryKey, deleteEndpoint);
   const handleDelete = (ids, deleteType) => {
     if (!ids?.length) return showToast("error", "No rows selected");
@@ -63,17 +65,30 @@ const DataTable = ({
     }
   };
 
-  // Export handler
-  const handleExport = async (rows) => {
+  // 🔹 Export handler
+  const handleExport = async (rowSelection) => {
     setloading(true);
     try {
-      if (!rows?.length) {
-        showToast("error", "Please select rows to export");
-        return;
-      }
+      const csvConfig = mkConfig({
+        fieldSeparator: ",",
+        decimalSeparator: ".",
+        useKeysAsHeaders: true,
+        filename: "E-store-Cetagory-data-export",
+      });
+      let csv;
 
-      const ids = rows.map((r) => r.original._id);
-      await axios.post(`${baseUrl}/${exportEndpoint}`, { ids });
+      if (Object.keys(rowSelection).length) {
+        const rowData = rowSelection.map((row) => row.original);
+        csv = generateCsv(csvConfig)(rowData);
+      } else {
+        const { data: response } = await axios.get(exportEndpoint);
+        if (!response.success) {
+          throw new Error(response.message);
+        }
+        const rowData = response.data;
+        csv = generateCsv(csvConfig)(rowData);
+      }
+      download(csvConfig)(csv);
 
       showToast("success", "Export completed successfully");
     } catch (error) {
@@ -83,7 +98,7 @@ const DataTable = ({
     }
   };
 
-  // Fetch data
+  // 🔹 Fetch data from API
   const {
     data: responseData = {},
     isError,
@@ -108,10 +123,11 @@ const DataTable = ({
     placeholderData: keepPreviousData,
   });
 
+  // 🔹 Extract data safely according to your API shape
   const data = responseData?.data ?? [];
   const totalRowCount = responseData?.meta?.totalRowCount ?? 0;
 
-  // Table configuration
+  // 🔹 Table configuration
   const table = useMaterialReactTable({
     columns: columnsConfig,
     data,
@@ -142,9 +158,10 @@ const DataTable = ({
       rowSelection,
     },
 
-    getRowId: (row) => row._id,
+    //  Ensure Mongo ObjectId is handled correctly
+    getRowId: (row) => row._id?.toString?.() ?? row._id,
 
-    // Toolbar actions
+    // 🔹 Toolbar actions
     renderToolbarInternalActions: ({ table }) => (
       <>
         <MRT_ToggleGlobalFilterButton table={table} />
@@ -154,7 +171,7 @@ const DataTable = ({
 
         {deleteType !== "PD" && (
           <Tooltip title="Recycle Bin">
-            <Link href={trashView}>
+            <Link href={trashView || "#"}>
               <IconButton>
                 <RecyclingIcon />
               </IconButton>
@@ -165,12 +182,12 @@ const DataTable = ({
         {deleteType === "SD" && (
           <Tooltip title="Move to Trash">
             <IconButton
-              // disabled={
-              //   !table.getIsSomeRowsSelected() &&
-              //   !table.getIsAllRowsSelected?.()
-              // }
               onClick={() =>
                 handleDelete(Object.keys(rowSelection), deleteType)
+              }
+              disabled={
+                !table.getIsSomeRowsSelected() &&
+                !table.getIsAllRowsSelected?.()
               }
             >
               <DeleteIcon />
@@ -210,13 +227,13 @@ const DataTable = ({
       </>
     ),
 
-    // Row actions
+    // 🔹 Row actions (Edit / Delete menu)
     enableRowActions: true,
     positionActionsColumn: "last",
     renderRowActionMenuItems: ({ row }) =>
       createAction(row, deleteType, handleDelete),
 
-    // Top toolbar custom action (Export)
+    // 🔹 Export button
     renderTopToolbarCustomActions: ({ table }) => (
       <Tooltip title="Export selected data">
         <span>
@@ -233,6 +250,11 @@ const DataTable = ({
           />
         </span>
       </Tooltip>
+    ),
+    renderBottomToolbarCustomActions: () => (
+      <div className="px-4 text-md text-gray-600">
+        Total Records: <span className="font-semibold">{totalRowCount}</span>
+      </div>
     ),
   });
 

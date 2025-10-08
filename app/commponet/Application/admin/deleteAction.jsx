@@ -1,9 +1,9 @@
 import { ListItemIcon, MenuItem } from "@mui/material";
-import { DeleteIcon, EditIcon } from "lucide-react";
-import Link from "next/link";
+import { DeleteIcon } from "lucide-react";
+
 import React from "react";
 
-const DeleteAction = ({ handleDelete, deleteType }) => {
+const DeleteAction = ({ row, handleDelete, deleteType }) => {
   return (
     <MenuItem
       key="delete"

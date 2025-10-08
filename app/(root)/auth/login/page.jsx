@@ -56,7 +56,6 @@ export default function LoginPage() {
       const dashboard =
         loginResponse.data.role === "admin" ? admin_dashboard : user_dashboard;
 
- 
       return router.push(dashboard);
     } catch (error) {
       showToast("error", error.message);
@@ -95,7 +94,9 @@ export default function LoginPage() {
                 {...register("email")}
               />
               {errors.email && (
-                <p className="text-red-500 dark:text-red-400 text-sm">{errors.email.message}</p>
+                <p className="text-red-500 dark:text-red-400 text-sm">
+                  {errors.email.message}
+                </p>
               )}
             </div>
 

@@ -30,20 +30,17 @@ const AllCetagoryPage = () => {
     return columnConfig(DT_CATEGORY_COLUMN);
   }, []);
 
-  //  no internet declaration---------
-  let row = { original: {} };
-  row.original._id = "ewtlsadf";
-
   const action = useCallback((row, deleteType, handleDelete) => {
     let actionMenu = [];
-    action.push(
+    actionMenu.push(
       <EditAction key="edit" href={admin_cetagory_edit(row.original._id)} />
     );
-    action.push(
+    actionMenu.push(
       <DeleteAction
         key="delete"
-        handleDelete={handleDelete(deleteType)}
+        handleDelete={handleDelete}
         row={row}
+        deleteType={deleteType}
       />
     );
     return actionMenu;
@@ -64,7 +61,7 @@ const AllCetagoryPage = () => {
         </CardHeader>
         <DataTableWrapper
           queryKey="cetagory-data"
-          fetchUrl="api/cetagory"
+          fetchUrl="/api/cetagory"
           columnsConfig={columns}
           initialPageSize={10}
           exportEndpoint="/api/cetagory/export"

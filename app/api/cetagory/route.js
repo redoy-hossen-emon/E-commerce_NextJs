@@ -26,8 +26,6 @@ export async function GET(request) {
     const sorting = JSON.parse(searchParams.get("sorting") || "[]");
     const deleteType = searchParams.get("deleteType");
 
-    console.log(filters, globalFilter, sorting, deleteType);
-
     let matchQuery = {};
 
     // Filter by delete type (soft or permanent)

@@ -1,16 +1,12 @@
 "use client";
 import { BreadCrumb } from "@/app/commponet/Application/admin/breadCrumb";
-import {
-  admin_cetagory_add,
-  admin_cetagory_show,
-  admin_dashboard,
-} from "@/routes/websiteRoute";
+import { admin_cetagory_show, admin_dashboard } from "@/routes/websiteRoute";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
-import { z } from "zod";
+
 import slugify from "slugify";
 import { Input } from "@/components/ui/input";
 import ButtonLoading from "@/app/commponet/Application/buttonLoading";
