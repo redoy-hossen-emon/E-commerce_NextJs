@@ -20,7 +20,7 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
     const page = parseInt(searchParams.get("page") ?? "0", 10);
     const limit = parseInt(searchParams.get("limit") ?? "10", 10);
-    const deleteType = searchParams.get("deletetype"); // 👈 fix naming
+    const deleteType = searchParams.get("deletetype");
 
     // Build filter based on deleteType
     let filter = {};

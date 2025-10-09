@@ -57,9 +57,10 @@ const AddCetagoryPage = () => {
   const onSubmit = async (values) => {
     try {
       setloading(true);
+      const dataToSubmit = { ...values };
       const { data: addCetagoryResponse } = await axios.post(
         "/api/cetagory/create",
-        values
+        dataToSubmit
       );
       if (!addCetagoryResponse.success) {
         return showToast("error", addCetagoryResponse.message);

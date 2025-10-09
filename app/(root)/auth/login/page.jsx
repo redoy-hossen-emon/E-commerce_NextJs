@@ -45,7 +45,11 @@ export default function LoginPage() {
   const onSubmit = async (data) => {
     try {
       setloading(true);
-      const { data: loginResponse } = await axios.post("/api/auth/login", data);
+      const dataToSubmit = { ...data };
+      const { data: loginResponse } = await axios.post(
+        "/api/auth/login",
+        dataToSubmit
+      );
       if (!loginResponse.success) {
         return showToast("error", loginResponse.message);
       }

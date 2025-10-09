@@ -87,10 +87,10 @@ const EditCetagoryPage = () => {
   const onSubmit = async (values) => {
     try {
       setloading(true);
-      values.id = editId;
+      const dataToSubmit = { ...values, id: editId };
       const { data: editCetagoryResponse } = await axios.put(
         "/api/cetagory/update",
-        values
+        dataToSubmit
       );
       if (!editCetagoryResponse.success) {
         return showToast("error", editCetagoryResponse.message);

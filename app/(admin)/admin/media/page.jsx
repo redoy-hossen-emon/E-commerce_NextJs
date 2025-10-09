@@ -101,6 +101,13 @@ const MediaPage = () => {
     setSelectAll(false);
     setSelectedMedia([]);
   };
+  const handleImageClick = (id) => {
+    if (selectedMedia.length > 0) {
+      setSelectedMedia((prev) =>
+        prev.includes(id) ? prev.filter((m) => m !== id) : [...prev, id]
+      );
+    }
+  };
 
   const handleCopyLink = async (link) => {
     await navigator.clipboard.writeText(link);
@@ -227,6 +234,7 @@ const MediaPage = () => {
             >
               {page?.mediaData?.map((media) => (
                 <div
+                  onClick={() => handleImageClick(media._id)}
                   key={media._id}
                   className="relative border rounded-lg p-2 shadow-sm hover:shadow-md group transition"
                 >

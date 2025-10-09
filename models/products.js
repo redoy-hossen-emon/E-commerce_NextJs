@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { trim } from "zod";
 
 const ProuductSchema = new mongoose.Schema(
   {
@@ -10,16 +11,15 @@ const ProuductSchema = new mongoose.Schema(
     slug: {
       type: String,
       required: true,
-      unique: true,
       lowercase: true,
       trim: true,
     },
     category: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Category",
+      type: String,
+      trim: true,
       required: true,
     },
-    mrp: {
+    originalPrice: {
       type: Number,
       required: true,
     },
@@ -47,6 +47,6 @@ const ProuductSchema = new mongoose.Schema(
 );
 ProuductSchema.index({ category: 1 });
 const ProductModel =
-  mongoose.models.Prouduct || mongoose.model("Prouducts", ProuductSchema);
+  mongoose.models.Prouduct || mongoose.model("Products", ProuductSchema);
 
 export default ProductModel;

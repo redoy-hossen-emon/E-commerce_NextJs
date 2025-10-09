@@ -36,9 +36,10 @@ export default function SignupPage() {
   const onSubmit = async (data) => {
     try {
       setloading(true);
+      const dataToSubmit = { ...data };
       const { data: signupResponse } = await axios.post(
         "/api/auth/signup",
-        data
+        dataToSubmit
       );
 
       if (!signupResponse.success) {
