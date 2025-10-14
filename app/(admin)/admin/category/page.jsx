@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { DT_CATEGORY_COLUMN } from "@/lib/column";
 import {
-  admin_cetagory_add,
-  admin_cetagory_edit,
-  admin_cetagory_show,
+  admin_category_add,
+  admin_category_edit,
+  admin_category_show,
   admin_dashboard,
   admin_trash,
 } from "@/routes/websiteRoute";
@@ -21,11 +21,11 @@ import { columnConfig } from "@/lib/healperFunc";
 
 const BreadCrumbData = [
   { title: "Home", href: admin_dashboard },
-  { title: "Cetagory", href: admin_cetagory_show },
-  { title: "All Cetagory" },
+  { title: "category", href: admin_category_show },
+  { title: "All category" },
 ];
 
-const AllCetagoryPage = () => {
+const AllcategoryPage = () => {
   const columns = useMemo(() => {
     return columnConfig(DT_CATEGORY_COLUMN);
   }, []);
@@ -33,7 +33,7 @@ const AllCetagoryPage = () => {
   const action = useCallback((row, deleteType, handleDelete) => {
     let actionMenu = [];
     actionMenu.push(
-      <EditAction key="edit" href={admin_cetagory_edit(row.original._id)} />
+      <EditAction key="edit" href={admin_category_edit(row.original._id)} />
     );
     actionMenu.push(
       <DeleteAction
@@ -55,19 +55,19 @@ const AllCetagoryPage = () => {
             <h4 className="font-semibold text-xl uppercase">All Cetagories</h4>
             <Button>
               <Plus className="h-5 w-5 " />
-              <Link href={admin_cetagory_add}>Add Cetagory</Link>
+              <Link href={admin_category_add}>Add category</Link>
             </Button>
           </div>
         </CardHeader>
         <DataTableWrapper
-          queryKey="cetagory-data"
-          fetchUrl="/api/cetagory"
+          queryKey="category-data"
+          fetchUrl="/api/category"
           columnsConfig={columns}
           initialPageSize={10}
-          exportEndpoint="/api/cetagory/export"
-          deleteEndpoint="/api/cetagory/delete"
+          exportEndpoint="/api/category/export"
+          deleteEndpoint="/api/category/delete"
           deleteType="SD"
-          trashView={`${admin_trash}?trashof=cetagory`}
+          trashView={`${admin_trash}?trashof=category`}
           createAction={action}
         />
         <CardContent className="p-3 space-y-4"></CardContent>
@@ -76,4 +76,4 @@ const AllCetagoryPage = () => {
   );
 };
 
-export default AllCetagoryPage;
+export default AllcategoryPage;

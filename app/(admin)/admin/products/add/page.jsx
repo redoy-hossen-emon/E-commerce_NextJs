@@ -37,6 +37,7 @@ const AddProductPage = () => {
   const [categories, setCategories] = useState([]);
   const [open, setOpen] = useState(false);
   const [selectedImages, setSelectedImages] = useState([]);
+  const [mediaCheckClear, setMediaCheckClear] = useState(false);
 
   const form = useForm({
     resolver: zodResolver(productSchema),
@@ -45,9 +46,9 @@ const AddProductPage = () => {
       slug: "",
       category: "",
       description: "",
-      originalPrice: 0,
-      discountPercent: 0,
-      sellingPrice: 0,
+      originalPrice: "",
+      discountPercent: "",
+      sellingPrice: "",
     },
   });
 
@@ -77,10 +78,11 @@ const AddProductPage = () => {
       setValue("slug", "");
     }
   }, [name, setValue]);
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const { data } = await axios.get("/api/products/cetagorylist");
+        const { data } = await axios.get("/api/products/categorylist");
         setCategories(data.categories || []);
       } catch (error) {
         console.error(error);
@@ -95,14 +97,14 @@ const AddProductPage = () => {
     }
     try {
       setLoading(true);
-      values.media = selectedImages.map((item) => item._id);
+      values.media = selectedImages.map((item) => item.secure_url);
       const dataToSubmit = { ...values };
       const { data } = await axios.post("/api/products/create", dataToSubmit);
       if (!data.success) return showToast("error", data.message);
       showToast("success", data.message);
-
       reset();
       setSelectedImages([]);
+      setMediaCheckClear(true);
     } catch (error) {
       showToast("error", error.message);
     } finally {
@@ -269,7 +271,7 @@ const AddProductPage = () => {
               />
 
               {/* Media Selection */}
-              <div className="border border-dashed rounded-md p-6 text-center bg-gray-50 hover:bg-gray-100 transition">
+              <div className="border border-dashed rounded-md p-6 text-center  outline-1 transition">
                 <ul className="flex items-center justify-center gap-4 mb-4">
                   {selectedImages.map((item, index) => (
                     <li key={index} className="aspect-square w-22 h-24">
@@ -295,6 +297,7 @@ const AddProductPage = () => {
                   open={open}
                   onClose={() => setOpen(false)}
                   onSelect={(items) => setSelectedImages(items)}
+                  clearAll={mediaCheckClear}
                 />
               </div>
 

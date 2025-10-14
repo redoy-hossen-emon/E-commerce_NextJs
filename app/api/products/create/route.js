@@ -35,7 +35,7 @@ export async function POST(request) {
       discountPercent,
       description,
     });
-
+    const { media } = body;
     if (!validatedData) {
       return response(false, 400, "Invalied or missing data provided");
     }
@@ -48,13 +48,13 @@ export async function POST(request) {
       sellingPrice: validatedData.data.sellingPrice,
       discountPercentage: validatedData.data.discountPercent,
       description: validatedData.data.description,
-      media: validatedData.data.media,
+      media: media,
     });
 
     if (!(await newProducts.save())) {
       return response(false, 401, "uploaded failed");
     }
-    return response(true, 201, "New Product successfully");
+    return response(true, 201, "Product Added successfully ");
   } catch (error) {
     return catchError(error);
   }

@@ -1,8 +1,9 @@
-import { cetagorySchema } from "@/lib/zodSchema";
 import { catchError, response } from "@/lib/healperFunc";
 import { connectDB } from "@/lib/connectDB";
-import CetagoryModel from "@/models/cetagory";
+
 import { isAuthenticated } from "@/lib/isAuthinticated";
+import ProductModel from "@/models/products";
+import { productSchema } from "@/lib/zodSchema";
 
 export async function PUT(request) {
   try {
@@ -12,11 +13,28 @@ export async function PUT(request) {
     }
 
     await connectDB();
+    // Parse request body
     const body = await request.json();
-
-    //  Validate request body
-    const { cetagoryName, slugName, id } = body;
-    const validatedData = cetagorySchema.safeParse({ cetagoryName, slugName });
+    const {
+      name,
+      slug,
+      category,
+      originalPrice,
+      sellingPrice,
+      discountPercent,
+      description,
+      media,
+      editId,
+    } = body;
+    const validatedData = productSchema.safeParse({
+      name,
+      slug,
+      category,
+      originalPrice,
+      sellingPrice,
+      discountPercent,
+      description,
+    });
 
     if (!validatedData.success) {
       return response(
@@ -27,11 +45,17 @@ export async function PUT(request) {
       );
     }
 
-    const updated = await CetagoryModel.findByIdAndUpdate(
-      id,
+    const updated = await ProductModel.findByIdAndUpdate(
+      editId,
       {
-        cetagoryName: validatedData.data.cetagoryName,
-        slugName: validatedData.data.slugName,
+        name: validatedData.data.name,
+        slug: validatedData.data.slug,
+        category: validatedData.data.category,
+        originalPrice: validatedData.data.originalPrice,
+        sellingPrice: validatedData.data.sellingPrice,
+        discountPercentage: validatedData.data.discountPercent,
+        description: validatedData.data.description,
+        media: media,
       },
       { new: true } //  returns the updated document
     );
@@ -40,7 +64,7 @@ export async function PUT(request) {
       return response(false, 404, "Category not found!");
     }
 
-    return response(true, 200, "Category updated successfully!", updated);
+    return response(true, 200, "Product updated successfully!", updated);
   } catch (error) {
     return catchError(error);
   }
@@ -51,12 +75,13 @@ export async function GET(request) {
     await connectDB();
 
     const { searchParams } = new URL(request.url);
-    const editId = searchParams.get("editId");
+    const editId = searchParams.get("edit");
 
-    const existing = await CetagoryModel.findById(editId);
+    const existing = await ProductModel.findById(editId);
     if (!existing) {
       return response(false, 409, "Invalid or missing Data!");
     }
+
     return response(true, 200, "fo", existing);
   } catch (error) {
     return catchError(error);

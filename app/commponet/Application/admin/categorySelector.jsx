@@ -39,7 +39,7 @@ export function CategorySelector({ categories = [], value, onChange }) {
         <Command>
           <CommandInput placeholder="Search categories..." />
           <CommandList>
-            <CommandEmpty>No category found.</CommandEmpty>
+            <CommandEmpty>Loading categories...</CommandEmpty>
             <CommandGroup>
               {categories.map((category, index) => (
                 <CommandItem

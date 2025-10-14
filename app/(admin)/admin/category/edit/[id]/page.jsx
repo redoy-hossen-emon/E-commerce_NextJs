@@ -1,6 +1,6 @@
 "use client";
 import { BreadCrumb } from "@/app/commponet/Application/admin/breadCrumb";
-import { admin_cetagory_show, admin_dashboard } from "@/routes/websiteRoute";
+import { admin_category_show, admin_dashboard } from "@/routes/websiteRoute";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -11,7 +11,7 @@ import slugify from "slugify";
 import { Input } from "@/components/ui/input";
 import ButtonLoading from "@/app/commponet/Application/buttonLoading";
 import { showToast } from "@/app/commponet/Application/tostify";
-import { cetagorySchema } from "@/lib/zodSchema";
+import { categorySchema } from "@/lib/zodSchema";
 import {
   Form,
   FormControl,
@@ -20,31 +20,60 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { useParams, useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 
 const BreadCrumbData = [
   { title: "Home", href: admin_dashboard },
-  { title: "Cetagory", href: admin_cetagory_show },
-  { title: "Add-Cetagory" },
+  { title: "category", href: admin_category_show },
+  { title: "Edit-category" },
 ];
 
-const AddCetagoryPage = () => {
-  const [editMode, seteditMode] = useState(false);
+const EditcategoryPage = () => {
   const [loading, setloading] = useState(false);
+  const router = useRouter();
+  const params = useParams();
+  const editId = params.id;
 
   const form = useForm({
-    resolver: zodResolver(cetagorySchema),
+    resolver: zodResolver(categorySchema),
     defaultValues: {
-      cetagoryName: "",
+      categoryName: "",
       slugName: "",
+      id: editId,
     },
   });
 
   const { watch, setValue, handleSubmit, control, reset } = form;
-  const cetagoryName = watch("cetagoryName");
+  useEffect(() => {
+    if (!editId) return;
+    setloading(true);
+
+    const fetchCategory = async () => {
+      const { data: getEditResponse } = await axios.get(
+        `/api/category/update?edit=${editId}`
+      );
+
+      // Check if the request succeeded
+      if (!getEditResponse.success) {
+        return showToast("error", getEditResponse.message || "Fetching error");
+      }
+      reset({
+        categoryName: getEditResponse.data.categoryName,
+        slugName: getEditResponse.data.slugName,
+        id: editId,
+      });
+    };
+
+    fetchCategory();
+    setloading(false);
+  }, [editId]);
+
+  const categoryName = watch("categoryName");
 
   useEffect(() => {
-    if (cetagoryName) {
-      const generatedSlug = slugify(cetagoryName, {
+    if (categoryName) {
+      const generatedSlug = slugify(categoryName, {
         lower: true,
         strict: true,
       });
@@ -52,21 +81,22 @@ const AddCetagoryPage = () => {
     } else {
       setValue("slugName", "");
     }
-  }, [cetagoryName, setValue]);
+  }, [categoryName, setValue]);
 
   const onSubmit = async (values) => {
     try {
       setloading(true);
-      const dataToSubmit = { ...values };
-      const { data: addCetagoryResponse } = await axios.post(
-        "/api/cetagory/create",
+      const dataToSubmit = { ...values, id: editId };
+      const { data: editcategoryResponse } = await axios.put(
+        "/api/category/update",
         dataToSubmit
       );
-      if (!addCetagoryResponse.success) {
-        return showToast("error", addCetagoryResponse.message);
+      if (!editcategoryResponse.success) {
+        return showToast("error", editcategoryResponse.message);
       }
       reset();
-      return showToast("success", addCetagoryResponse.message);
+      showToast("success", editcategoryResponse.message);
+      return router.back();
     } catch (error) {
       showToast("error", error.message);
       console.log(error);
@@ -77,13 +107,12 @@ const AddCetagoryPage = () => {
 
   return (
     <div>
+      {/* {fetchEdit()} */}
       <BreadCrumb BreadCrumbData={BreadCrumbData} />
       <Card className="py-0 rounded shadow-sm">
         <CardHeader className="pt-3 px-3 border-b [.border-b]:pb-2">
           <div className="flex items-center justify-between">
-            <h4 className="font-semibold text-xl uppercase">
-              {editMode ? "Edit-Cetagory" : "Add-Cetagory"}
-            </h4>
+            <h4 className="font-semibold text-xl uppercase">Edit-category</h4>
           </div>
         </CardHeader>
 
@@ -92,10 +121,10 @@ const AddCetagoryPage = () => {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-3/4">
               <FormField
                 control={control}
-                name="cetagoryName"
+                name="categoryName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Cetagory Name</FormLabel>
+                    <FormLabel>category Name</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -121,13 +150,23 @@ const AddCetagoryPage = () => {
                   </FormItem>
                 )}
               />
-
-              <ButtonLoading
-                type="submit"
-                loading={loading}
-                text="Add"
-                className="w-1/4"
-              />
+              <div className="flex justify-between gap-4 w-1/4">
+                <ButtonLoading
+                  type="submit"
+                  loading={loading}
+                  text="Save"
+                  className="w-2/4"
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-2/4"
+                  onClick={() => router.back()}
+                >
+                  {" "}
+                  Cancel
+                </Button>
+              </div>
             </form>
           </Form>
         </CardContent>
@@ -136,4 +175,4 @@ const AddCetagoryPage = () => {
   );
 };
 
-export default AddCetagoryPage;
+export default EditcategoryPage;

@@ -1,7 +1,7 @@
-import { cetagorySchema } from "@/lib/zodSchema";
+import { categorySchema } from "@/lib/zodSchema";
 import { catchError, response } from "@/lib/healperFunc";
 import { connectDB } from "@/lib/connectDB";
-import CetagoryModel from "@/models/cetagory";
+import categoryModel from "@/models/category";
 import { isAuthenticated } from "@/lib/isAuthinticated";
 
 export async function POST(request) {
@@ -15,7 +15,7 @@ export async function POST(request) {
     const body = await request.json();
 
     //  Validate request body
-    const validatedData = cetagorySchema.safeParse(body);
+    const validatedData = categorySchema.safeParse(body);
     if (!validatedData.success) {
       return response(
         false,
@@ -25,19 +25,19 @@ export async function POST(request) {
       );
     }
 
-    const { cetagoryName, slugName } = validatedData.data;
+    const { categoryName, slugName } = validatedData.data;
 
-    const existing = await CetagoryModel.exists({ slugName });
+    const existing = await categoryModel.exists({ slugName });
     if (existing) {
       return response(false, 409, "This Category already exists");
     }
 
-    const addCetagory = await CetagoryModel.create({ cetagoryName, slugName });
-    if (!addCetagory) {
-      return response(false, 401, "Failed to Add New Cetagory!");
+    const addcategory = await categoryModel.create({ categoryName, slugName });
+    if (!addcategory) {
+      return response(false, 401, "Failed to Add New category!");
     }
 
-    return response(true, 200, "New Cetagory Added");
+    return response(true, 200, "New category Added");
   } catch (error) {
     return catchError(error);
   }

@@ -15,7 +15,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Loader2 } from "lucide-react";
 import axios from "axios";
 
-export default function MediaSelectionModal({ open, onClose, onSelect }) {
+export default function MediaSelectionModal({
+  open,
+  onClose,
+  onSelect,
+  clearAll,
+}) {
   const [media, setMedia] = useState([]);
   const [selected, setSelected] = useState([]);
   const [limit, setLimit] = useState(10);
@@ -43,6 +48,12 @@ export default function MediaSelectionModal({ open, onClose, onSelect }) {
   useEffect(() => {
     if (open) fetchMedia();
   }, [open, limit]);
+
+  useEffect(() => {
+    if (clearAll) {
+      setSelected([]);
+    }
+  }, [clearAll]);
 
   const toggleSelect = (id) => {
     setSelected((prev) =>
@@ -108,8 +119,12 @@ export default function MediaSelectionModal({ open, onClose, onSelect }) {
           )}
         </ScrollArea>
 
-        <div className="flex justify-between items-center mt-4">
-          <Button variant="destructive" onClick={handleClear}>
+        <div className="flex justify-between items-center mt-4 ">
+          <Button
+            variant="destructive"
+            className="hover:opacity-70"
+            onClick={handleClear}
+          >
             Clear All
           </Button>
           <div className="flex gap-2">

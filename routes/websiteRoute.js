@@ -10,9 +10,9 @@ export const web_otp = "/auth/verify-otp";
 
 export const admin_dashboard = "/admin/dashboard";
 export const admin_media = "/admin/media";
-export const admin_cetagory_show = "/admin/cetagory";
-export const admin_cetagory_add = "/admin/cetagory/add";
-export const admin_cetagory_edit = (editId) => `/admin/cetagory/edit/${editId}`;
+export const admin_category_show = "/admin/category";
+export const admin_category_add = "/admin/category/add";
+export const admin_category_edit = (editId) => `/admin/category/edit/${editId}`;
 
 export const admin_trash = "/admin/trash";
 

@@ -73,7 +73,7 @@ const DataTable = ({
         fieldSeparator: ",",
         decimalSeparator: ".",
         useKeysAsHeaders: true,
-        filename: "E-store-Cetagory-data-export",
+        filename: "E-store-category-data-export",
       });
       let csv;
 

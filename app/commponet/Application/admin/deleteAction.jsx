@@ -6,6 +6,7 @@ import React from "react";
 const DeleteAction = ({ row, handleDelete, deleteType }) => {
   return (
     <MenuItem
+      className="flex items-center"
       key="delete"
       onClick={() => handleDelete([row.original._id], deleteType)}
     >

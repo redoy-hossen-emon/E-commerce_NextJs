@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { response } from "@/lib/healperFunc";
-import CetagoryModel from "@/models/cetagory";
+import categoryModel from "@/models/category";
 import { connectDB } from "@/lib/connectDB";
 
 export async function GET() {
@@ -8,11 +8,11 @@ export async function GET() {
     await connectDB();
 
     // Fetch categories where _id exists (i.e., not null)
-    const categories = await CetagoryModel.find({ deletedAt: null });
+    const categories = await categoryModel.find({ deletedAt: null });
 
     // Extract names into array
     let categoryNames = [];
-    categories.map((item) => categoryNames.push(item.cetagoryName));
+    categories.map((item) => categoryNames.push(item.categoryName.toString()));
 
     return NextResponse.json({
       success: true,

@@ -1,11 +1,12 @@
 import mongoose from "mongoose";
 
-const CetagorySchema = new mongoose.Schema(
+const categorySchema = new mongoose.Schema(
   {
-    cetagoryName: {
+    categoryName: {
       type: String,
       required: true,
       trim: true,
+      unique: true,
     },
     slugName: {
       type: String,
@@ -23,7 +24,7 @@ const CetagorySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const CetagoryModel =
-  mongoose.models.Cetagory || mongoose.model("Cetagory", CetagorySchema);
+const categoryModel =
+  mongoose.models.category || mongoose.model("category", categorySchema);
 
-export default CetagoryModel;
+export default categoryModel;

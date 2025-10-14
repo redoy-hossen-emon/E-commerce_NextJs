@@ -4,44 +4,57 @@ import DataTableWrapper from "@/app/commponet/Application/admin/dataTableWrapper
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { DT_CATEGORY_COLUMN } from "@/lib/column";
-import {
-  admin_cetagory_add,
-  admin_cetagory_edit,
-  admin_cetagory_show,
-  admin_dashboard,
-  admin_trash,
-} from "@/routes/websiteRoute";
-import { Plus } from "lucide-react";
-import Link from "next/link";
+import { DT_CATEGORY_COLUMN, DT_PRODUCT_COLUMN } from "@/lib/column";
+import { admin_category_show, admin_dashboard } from "@/routes/websiteRoute";
+
 import React, { useCallback, useMemo } from "react";
-import EditAction from "../../../commponet/Application/admin/editAction";
 import DeleteAction from "@/app/commponet/Application/admin/deleteAction";
 import { columnConfig } from "@/lib/healperFunc";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import RestoreAction from "@/app/commponet/Application/admin/restoreAction";
 
 const BreadCrumbData = [
   { title: "Home", href: admin_dashboard },
-  { title: "Cetagory", href: admin_cetagory_show },
+  { title: "category", href: admin_category_show },
   { title: "Trash" },
 ];
 
+const TRASH_CONFIG = {
+  category: {
+    title: "Category Trash",
+    columns: DT_CATEGORY_COLUMN,
+    fetchUrl: "/api/category",
+    deleteUrl: "/api/category/delete",
+    exportUrl: "/api/category/export",
+  },
+  products: {
+    title: "Products Trash",
+    columns: DT_PRODUCT_COLUMN,
+    fetchUrl: "/api/products",
+    deleteUrl: "/api/products/delete",
+    exportUrl: "/api/products/export",
+  },
+};
+
 const TrashPage = () => {
-  const searchParams = useSearchParams();
   const router = useRouter();
-  let trashof;
-  if (searchParams) {
-    trashof = searchParams.get("trashof") || "";
-  }
+  const searchParams = useSearchParams();
+  const trashof = searchParams.get("trashof") || "";
+  const config = TRASH_CONFIG[trashof];
 
   const columns = useMemo(() => {
-    return columnConfig(DT_CATEGORY_COLUMN);
+    return columnConfig(config.columns, false, false, true);
   }, []);
 
   const action = useCallback((row, deleteType, handleDelete) => {
     let actionMenu = [];
     actionMenu.push(
-      <EditAction key="edit" href={admin_cetagory_edit(row.original._id)} />
+      <RestoreAction
+        key="restore"
+        handleDelete={handleDelete}
+        row={row}
+        deleteType="RSD"
+      />
     );
     actionMenu.push(
       <DeleteAction
@@ -60,9 +73,7 @@ const TrashPage = () => {
       <Card className="py-0 rounded shadow-sm">
         <CardHeader className="pt-3 px-3 border-b [.border-b]:pb-2">
           <div className="flex items-center justify-between">
-            <h4 className="font-semibold text-xl uppercase">
-              {`Trash of ${trashof}`}{" "}
-            </h4>
+            <h4 className="font-semibold text-xl uppercase">{config.title} </h4>
             <Button variant="outline" onClick={() => router.back()}>
               {" "}
               Back
@@ -71,11 +82,11 @@ const TrashPage = () => {
         </CardHeader>
         <DataTableWrapper
           queryKey={`Trash of ${trashof}`}
-          fetchUrl="/api/cetagory"
+          fetchUrl={config.fetchUrl}
           columnsConfig={columns}
           initialPageSize={10}
-          exportEndpoint="/api/cetagory/export"
-          deleteEndpoint="/api/cetagory/delete"
+          exportEndpoint={config.exportUrl}
+          deleteEndpoint={config.deleteUrl}
           deleteType="PD"
           createAction={action}
         />

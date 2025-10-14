@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
-import { trim } from "zod";
 
-const ProuductSchema = new mongoose.Schema(
+const { Schema } = mongoose;
+
+const ProductSchema = new Schema(
   {
     name: {
       type: String,
@@ -16,8 +17,8 @@ const ProuductSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      trim: true,
       required: true,
+      trim: true,
     },
     originalPrice: {
       type: Number,
@@ -29,13 +30,16 @@ const ProuductSchema = new mongoose.Schema(
     },
     discountPercentage: {
       type: Number,
+      default: 0,
     },
+    // 👇 media: array of objects (can be images, videos, etc.)
     media: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Media",
+      type: [Schema.Types.Mixed],
+      default: [],
     },
     description: {
       type: String,
+      trim: true,
     },
     deletedAt: {
       type: Date,
@@ -45,8 +49,15 @@ const ProuductSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-ProuductSchema.index({ category: 1 });
+
+// Add index for category (helps category queries)
+ProductSchema.index({ category: 1 });
+
+// Optional: if you want to prevent duplicate slugs
+ProductSchema.index({ slug: 1 }, { unique: true });
+
+// Reuse existing model if already compiled
 const ProductModel =
-  mongoose.models.Prouduct || mongoose.model("Products", ProuductSchema);
+  mongoose.models.Products || mongoose.model("Products", ProductSchema);
 
 export default ProductModel;

@@ -1,7 +1,7 @@
 import { connectDB } from "@/lib/connectDB";
 import { catchError, response } from "@/lib/healperFunc";
 import { isAuthenticated } from "@/lib/isAuthinticated";
-import CetagoryModel from "@/models/cetagory";
+import categoryModel from "@/models/category";
 import { NextResponse } from "next/server";
 
 export async function GET(request) {
@@ -38,7 +38,7 @@ export async function GET(request) {
     // Apply global search
     if (globalFilter) {
       matchQuery.$or = [
-        { cetagoryName: { $regex: globalFilter, $options: "i" } },
+        { categoryName: { $regex: globalFilter, $options: "i" } },
         { slugName: { $regex: globalFilter, $options: "i" } },
       ];
     }
@@ -63,7 +63,7 @@ export async function GET(request) {
       {
         $project: {
           _id: 1,
-          cetagoryName: 1,
+          categoryName: 1,
           slugName: 1,
           createdAt: 1,
           updatedAt: 1,
@@ -72,11 +72,11 @@ export async function GET(request) {
       },
     ];
 
-    const getCetagory = await CetagoryModel.aggregate(aggregatePipeline);
-    const totalRowCount = await CetagoryModel.countDocuments(matchQuery);
+    const getcategory = await categoryModel.aggregate(aggregatePipeline);
+    const totalRowCount = await categoryModel.countDocuments(matchQuery);
 
     return NextResponse.json({
-      data: getCetagory,
+      data: getcategory,
       meta: { totalRowCount },
     });
   } catch (error) {

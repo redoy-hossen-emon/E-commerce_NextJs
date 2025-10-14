@@ -6,9 +6,9 @@ import React from "react";
 const EditAction = ({ href }) => {
   return (
     <MenuItem key="edit">
-      <Link href={href}>
+      <Link href={href} className="w-full">
         <ListItemIcon>
-          <EditIcon />
+          <EditIcon className="pt-2 " />
         </ListItemIcon>
         Edit
       </Link>

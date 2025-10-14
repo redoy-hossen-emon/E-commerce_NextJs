@@ -1,7 +1,7 @@
 import { connectDB } from "@/lib/connectDB";
 import { catchError, response } from "@/lib/healperFunc";
 import { isAuthenticated } from "@/lib/isAuthinticated";
-import CetagoryModel from "@/models/cetagory";
+import ProductModel from "@/models/products";
 
 // SOFT DELETE (SD) / RESTORE (RSD)
 export async function PUT(request) {
@@ -18,8 +18,8 @@ export async function PUT(request) {
       return response(false, 400, "Invalid or empty  list");
     }
 
-    const cetagory = await CetagoryModel.find({ _id: { $in: ids } }).lean();
-    if (!cetagory.length) {
+    const category = await ProductModel.find({ _id: { $in: ids } }).lean();
+    if (!category.length) {
       return response(false, 404, "Data not found!");
     }
 
@@ -28,12 +28,12 @@ export async function PUT(request) {
     }
 
     if (deleteType === "SD") {
-      await CetagoryModel.updateMany(
+      await ProductModel.updateMany(
         { _id: { $in: ids } },
         { $set: { deletedAt: new Date() } }
       );
     } else {
-      await CetagoryModel.updateMany(
+      await ProductModel.updateMany(
         { _id: { $in: ids } },
         { $set: { deletedAt: null } }
       );
@@ -66,8 +66,8 @@ export async function DELETE(request) {
       return response(false, 400, "Invalid or empty id list");
     }
 
-    const cetagory = await CetagoryModel.find({ _id: { $in: ids } }).lean();
-    if (!cetagory.length) {
+    const category = await ProductModel.find({ _id: { $in: ids } }).lean();
+    if (!category.length) {
       return response(false, 404, "Data not found!");
     }
 
@@ -76,7 +76,7 @@ export async function DELETE(request) {
     }
 
     // delete permanently from MongoDB
-    await CetagoryModel.deleteMany({ _id: { $in: ids } });
+    await ProductModel.deleteMany({ _id: { $in: ids } });
 
     return response(true, 200, "Data deleted permanently");
   } catch (error) {
